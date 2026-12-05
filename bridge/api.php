@@ -8,12 +8,7 @@ if (!is_string($path) || !preg_match($routes, $path)) fail_request(404, 'not_fou
 if (!in_array($method, ['GET','HEAD','POST','PUT'], true)) fail_request(405, 'method_not_allowed');
 if (in_array($method, ['POST','PUT'], true) && ($_SERVER['HTTP_X_WOW_REQUEST'] ?? '') !== '1') fail_request(403, 'missing_request_header');
 if (($_SERVER['HTTPS'] ?? '') !== 'on') fail_request(403, 'https_required');
-$file = @fopen(origin_file(), 'r');
-if (!$file || !flock($file, LOCK_SH)) fail_request(503, 'studio_offline');
-$registered = json_decode(stream_get_contents($file), true);
-fclose($file);
-$origin = $registered['origin'] ?? '';
-if (!valid_origin($origin) || ($registered['time'] ?? 0) < time()-1200) fail_request(503, 'studio_offline');
+$origin = 'https://studio.wowmagic.kz';
 $length = (int) ($_SERVER['CONTENT_LENGTH'] ?? 0);
 if ($length > 35 * 1024 * 1024) fail_request(413, 'upload_too_large');
 $query = isset($_GET['download']) && $_GET['download'] === 'true' ? '?download=true' : '';
