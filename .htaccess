@@ -1,0 +1,3 @@
+RewriteEngine On
+RewriteRule ^$ /app/ [R=302,L]
+RewriteRule ^api(?:/.*)?$ bridge/api.php [END]
