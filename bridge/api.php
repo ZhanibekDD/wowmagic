@@ -18,6 +18,12 @@ $length = (int) ($_SERVER['CONTENT_LENGTH'] ?? 0);
 if ($length > 35 * 1024 * 1024) fail_request(413, 'upload_too_large');
 $query = isset($_GET['download']) && $_GET['download'] === 'true' ? '?download=true' : '';
 $curl = curl_init($origin . $path . $query);
+$upstreamMethod = $method;
+// Keep the browser's multipart stream intact, including repeated photo fields.
+if ($method === 'PUT' && in_array($path, ['/api/orders','/api/creative','/api/montage','/api/story','/api/video-tools'], true)
+    && stripos($_SERVER['CONTENT_TYPE'] ?? '', 'multipart/form-data;') === 0) {
+    $upstreamMethod = 'POST';
+}
 $headers = ['Accept-Encoding: identity', 'Expect:'];
 if (isset($_SERVER['HTTP_X_WOW_REQUEST'])) $headers[] = 'X-Wow-Request: 1';
 if (isset($_SERVER['CONTENT_TYPE'])) $headers[] = 'Content-Type: ' . $_SERVER['CONTENT_TYPE'];
@@ -33,7 +39,7 @@ if (in_array($method, ['PUT','POST'], true) && $length > 0) {
 header('Cache-Control: private, no-store');
 header('X-Content-Type-Options: nosniff');
 curl_setopt_array($curl, [
-    CURLOPT_CUSTOMREQUEST => $method, CURLOPT_NOBODY => $method === 'HEAD',
+    CURLOPT_CUSTOMREQUEST => $upstreamMethod, CURLOPT_NOBODY => $method === 'HEAD',
     CURLOPT_HTTPHEADER => $headers, CURLOPT_CONNECTTIMEOUT => 8, CURLOPT_TIMEOUT => 150,
     CURLOPT_FOLLOWLOCATION => false, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
     CURLOPT_HEADERFUNCTION => function ($curl, string $line): int {
