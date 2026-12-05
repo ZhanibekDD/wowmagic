@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101210">
+  <meta name="description" content="Смотрите короткие фильмы WOW AI и создавайте свои видео по фото в Telegram. Выберите сюжет, модель и длительность.">
+  <meta property="og:title" content="WOW AI — видео из ваших фото">
+  <meta property="og:description" content="Дождливый Алматы или рассвет в Чарыне. Выберите сюжет и снимите свою версию в Telegram.">
+  <meta property="og:image" content="https://wowmagic.kz/media/neon-noir.webp">
+  <title>WOW AI — видео из ваших фото</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="logo" href="./" aria-label="WOW AI, главная"><span class="mark" aria-hidden="true">✳</span> WOW<span class="logo-ai">AI</span></a>
+      <nav aria-label="Основная навигация"><a href="#templates">Шаблоны</a><a href="#how">Как это работает</a></nav>
+      <a class="nav-bot" href="https://t.me/WowMagicAI_bot">Открыть бота <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal" aria-hidden="true"></span> AI-видеостудия в Telegram</p>
+        <h1 id="hero-title">Преврати<br>фото <em>в кино.</em></h1>
+        <p class="intro">Выбери сюжет, добавь своё фото и получи короткий фильм со звуком. Или начни с текста и собери историю из нескольких сцен.</p>
+        <div class="actions"><a class="button primary" href="https://t.me/WowMagicAI_bot">Создать видео <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#templates">Выбрать шаблон <span aria-hidden="true">↓</span></a></div>
+      </div>
+      <a class="hero-poster" href="media/neon-noir.mp4" data-preview="neon-noir" aria-label="Смотреть Неоновый нуар, 5 секунд">
+        <img src="media/neon-noir.webp" width="576" height="1024" alt="Девушка под зонтом на неоновой улице Алматы" fetchpriority="high">
+        <span class="film-top"><span class="film-line" aria-hidden="true"></span> Неоновый нуар</span>
+        <span class="hero-play"><span class="play" aria-hidden="true">▶</span><span>Смотреть фильм<small>Алматы · 5 секунд</small></span></span>
+      </a>
+    </section>
+    <section id="templates" class="wrap collection" aria-labelledby="collection-title">
+      <div class="section-heading"><h2 id="collection-title">Шаблоны <em>студии.</em></h2><p>Посмотри готовый ролик и повтори его со своим фото.</p></div>
+      <div class="grid">
+        <article class="template" id="neon-noir">
+          <a class="cover noir" href="media/neon-noir.mp4" data-preview="neon-noir" aria-label="Смотреть шаблон Неоновый нуар">
+            <img src="media/neon-noir.webp" width="576" height="1024" loading="lazy" alt="Красный неон отражается в мокром асфальте">
+            <span class="cover-play" aria-hidden="true">▶</span><span class="duration">0:05</span>
+          </a>
+          <div class="card-info"><h3>Неоновый нуар</h3><p>Ночной Алматы, дождь и красный свет проходящего трамвая.</p>
+            <a class="repeat" href="https://t.me/WowMagicAI_bot?start=t_neon-noir">Повторить по шаблону <span aria-hidden="true">↗</span></a></div>
+        </article>
+        <article class="template" id="steppe-sunrise">
+          <a class="cover steppe" href="media/steppe-sunrise.mp4" data-preview="steppe-sunrise" aria-label="Смотреть шаблон Рассвет в Чарыне">
+            <img src="media/steppe-sunrise.webp" width="576" height="1024" loading="lazy" alt="Путешественник на краю Чарынского каньона в лучах рассвета">
+            <span class="cover-play" aria-hidden="true">▶</span><span class="duration">0:05</span>
+          </a>
+          <div class="card-info"><h3>Рассвет в Чарыне</h3><p>Ветер подхватывает пальто, и в кадре открывается залитый солнцем каньон.</p>
+            <a class="repeat" href="https://t.me/WowMagicAI_bot?start=t_steppe-sunrise">Повторить по шаблону <span aria-hidden="true">↗</span></a></div>
+        </article>
+      </div>
+    </section>
+    <section id="how" class="wrap how" aria-labelledby="how-title">
+      <h2 id="how-title">Как это работает</h2>
+      <ol><li><h3>Выбери сюжет</h3><p>Открой понравившийся шаблон в Telegram или выбери «Видео из текста» для своей идеи.</p></li>
+        <li><h3>Добавь детали</h3><p>Загрузи фото для шаблона. Для своего ролика задай описание, формат и длительность.</p></li>
+        <li><h3>Забери фильм</h3><p>Бот пришлёт готовое видео в Telegram. К ролику можно вернуться в истории студии.</p></li></ol>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>WOW AI</span><a href="https://t.me/WowMagicAI_bot">@WowMagicAI_bot <span aria-hidden="true">↗</span></a></div></footer>
+  <dialog id="player" aria-labelledby="player-title">
+    <div class="player-head"><h2 id="player-title">Просмотр</h2><button class="close" type="button" aria-label="Закрыть просмотр" autofocus>×</button></div>
+    <video controls playsinline preload="none" aria-labelledby="player-title"></video>
+    <a class="button primary player-repeat" href="https://t.me/WowMagicAI_bot">Повторить по шаблону <span aria-hidden="true">↗</span></a>
+  </dialog>
+</body>
+</html>
