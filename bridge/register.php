@@ -7,9 +7,14 @@ $origin = $data['origin'] ?? null;
 $time = $data['time'] ?? null;
 $signature = base64_decode((string) ($data['signature'] ?? ''), true);
 if (!is_string($origin) || !valid_origin($origin) || !is_int($time) || abs(time() - $time) > 180 ||
-    !$signature || strlen($signature) !== 64) fail_request(400, 'invalid_registration');
-$publicKey = base64_decode('/VQiKV4BXBXMN45h0ZJHUyJKf7OVlA2rEnlPHe1+fDs=', true);
-if (!sodium_crypto_sign_verify_detached($signature, $time . "\n" . $origin, $publicKey)) fail_request(403, 'invalid_signature');
+    !$signature || strlen($signature) < 64 || strlen($signature) > 72) fail_request(400, 'invalid_registration');
+$publicKey = <<<'PEM'
+-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEvAFr1F5N8zvsMqjMeBEEyOJz4oBk
+6f6cDzm8kancbH3yeUsvthOI2WVhPuIv3N6GJKJejxJxbIDI5EerQeuGsQ==
+-----END PUBLIC KEY-----
+PEM;
+if (openssl_verify($time . "\n" . $origin, $signature, $publicKey, OPENSSL_ALGO_SHA256) !== 1) fail_request(403, 'invalid_signature');
 $file = fopen(origin_file(), 'c+');
 if (!$file || !flock($file, LOCK_EX)) fail_request(503, 'storage_unavailable');
 $last = json_decode(stream_get_contents($file), true);
