@@ -22,10 +22,7 @@ h1, h2, h3, p { margin: 0; }
 .nav, .logo, .nav nav, .actions, .button, .nav-bot, .hero-play, .film-top,
 .section-heading, .footer-inner, .player-head { display: flex; align-items: center; }
 .nav { min-height: 76px; gap: 32px; }
-.logo { gap: 5px; font-weight: 850; font-size: 23px; letter-spacing: -.07em; }
-.logo-ai { color: var(--accent); font-weight: 500; }
-.mark { display: grid; place-items: center; width: 32px; height: 32px; margin-right: 3px;
-  border-radius: 9px; color: #18210c; background: var(--accent); font-size: 25px; line-height: 1; }
+.logo { font-size: 28px; text-decoration: none; }
 .nav nav { margin-left: auto; gap: 28px; font-size: 14px; color: var(--muted); }
 .nav-bot { gap: 16px; padding: 10px 16px; border: 1px solid #54594c; border-radius: 100px; font-size: 14px; }
 .nav a:hover, .text-link:hover, .repeat:hover, footer a:hover { color: var(--accent); }

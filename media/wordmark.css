@@ -1,0 +1,39 @@
+.wow-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  gap: .12em;
+  font-family: "Manrope Variable", "Segoe UI", Arial, sans-serif;
+  font-weight: 750;
+  letter-spacing: -.07em;
+  line-height: 1;
+  color: #f8f4eb;
+}
+
+.wow-wordmark__ai {
+  display: inline-block;
+  position: relative;
+  width: 1.06em;
+  height: .75em;
+  filter: drop-shadow(0 0 .18em rgb(255 194 65 / 18%));
+}
+
+.wow-wordmark__ai::before,
+.wow-wordmark__ai::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  background: linear-gradient(140deg, #fff2bc 8%, #ffc952 50%, #e69a19 95%);
+}
+
+.wow-wordmark__ai::before {
+  left: 0;
+  width: 74%;
+  clip-path: polygon(evenodd, 0 100%, 54% 0, 73% 0, 100% 100%, 75% 100%, 70% 77%, 37% 77%, 25% 100%, 0 100%, 48% 57%, 66% 57%, 60% 33%, 48% 57%, 0 100%);
+}
+
+.wow-wordmark__ai::after {
+  right: 0;
+  width: 27%;
+  clip-path: polygon(38% 8%, 100% 0, 65% 92%, 0 100%);
+}
