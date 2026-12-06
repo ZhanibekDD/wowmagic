@@ -3,7 +3,7 @@ declare(strict_types=1);
 require __DIR__ . '/common.php';
 $method = $_SERVER['REQUEST_METHOD'];
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$routes = '~\A/api/(?:health|session|catalog(?:/[a-z0-9-]+/(?:share|view))?|orders(?:/[a-f0-9-]{36}/(?:invoice|last-frame|result|video))?|language|invitations|invite|wallet/refill|creative|video-tools|montage(?:/sources)?|story)\z~D';
+$routes = '~\A/api/(?:health|session|library-media/[a-f0-9]{32}\.(?:mp4|jpg)|catalog(?:/[a-z0-9-]+/(?:share|view))?|orders(?:/[a-f0-9-]{36}/(?:invoice|last-frame|result|video))?|language|invitations|invite|wallet/refill|creative|video-tools|montage(?:/sources)?|story)\z~D';
 if (!is_string($path) || !preg_match($routes, $path)) fail_request(404, 'not_found');
 if (!in_array($method, ['GET','HEAD','POST','PUT'], true)) fail_request(405, 'method_not_allowed');
 if (in_array($method, ['POST','PUT'], true) && ($_SERVER['HTTP_X_WOW_REQUEST'] ?? '') !== '1') fail_request(403, 'missing_request_header');

@@ -1,3 +1,4 @@
 RewriteEngine On
+RewriteRule ^admin/?$ https://studio.wowmagic.kz/api/editor/ [R=302,L,NE]
 RewriteRule ^$ /app/ [R=302,L]
 RewriteRule ^api(?:/.*)?$ bridge/api.php [END]
